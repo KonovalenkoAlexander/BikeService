@@ -1,0 +1,13 @@
+﻿  Program.cpp
+  LoginForm.cpp
+  ClientForm.cpp
+  AdminForm.cpp
+  NewOrderForm.cpp
+  SortCompareForm.cpp
+  Storage.cpp
+  UsersForm.cpp
+  RegisterForm.cpp
+  .NETFramework,Version=v4.7.2.AssemblyAttributes.cpp
+  Generating Code...
+  Program.obj : MSIL module encountered; incremental linking is disabled for MSIL; performing full link
+  BikeServiceHeapSort.vcxproj -> C:\Users\Justy\Downloads\BikeService_fixed_build\BikeService_updated\x64\Debug\BikeServiceHeapSort.exe

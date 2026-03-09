@@ -1,0 +1,170 @@
+ImageRuntimeVersion: v4.0.30319
+Assembly BikeServiceHeapSort, Version=0.0.*, Culture=Invariant Language (Invariant Country): 
+	hash=SHA1, flags=PublicKey
+Assembly mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089: 
+	hash=None, flags=None
+Assembly System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089: 
+	hash=None, flags=None
+Assembly System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089: 
+	hash=None, flags=None
+Assembly System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a: 
+	hash=None, flags=None
+Assembly System.IO, Version=4.1.2.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a: 
+	hash=None, flags=None
+Class BikeServiceHeapSort.User: AutoLayout, AnsiClass, Class, Public, Sealed, BeforeFieldInit
+    Void .ctor(System.String, System.String, System.String, BikeServiceHeapSort.Role): PrivateScope, Public, HideBySig, SpecialName, RTSpecialName
+    Void .ctor(): PrivateScope, Public, HideBySig, SpecialName, RTSpecialName
+  Fields:
+    System.String Username : Public
+    System.String DisplayName : Public
+    System.String Password : Public
+    BikeServiceHeapSort.Role UserRole : Public
+  Methods:
+    ToString(): PrivateScope, Public, Final, Virtual, HideBySig
+Class BikeServiceHeapSort.Order: AutoLayout, AnsiClass, Class, Public, Sealed, BeforeFieldInit
+    Void .ctor(): PrivateScope, Public, HideBySig, SpecialName, RTSpecialName
+  Fields:
+    Int32 Id : Public
+    System.String ClientUsername : Public
+    System.String ClientName : Public
+    System.String Phone : Public
+    System.String BikeName : Public
+    System.String Brand : Public
+    System.DateTime IntakeDate : Public
+    System.DateTime DueDate : Public
+    BikeServiceHeapSort.OrderStatus Status : Public
+    BikeServiceHeapSort.DamageFlags Damages : Public
+    System.String Description : Public
+    Double AutoPrice : Public
+    Double FinalPrice : Public
+    Boolean PriceManuallyEdited : Public
+  Methods:
+    KeyDueTicks(): PrivateScope, Public, HideBySig
+    DamagesToText(): PrivateScope, Public, HideBySig
+Class BikeServiceHeapSort.LoginForm: AutoLayout, AnsiClass, Class, Public, BeforeFieldInit
+  :System.Windows.Forms.Form
+    Void .ctor(): PrivateScope, Public, HideBySig, SpecialName, RTSpecialName
+Class BikeServiceHeapSort.BinaryHeap: AutoLayout, AnsiClass, Class, Public, Sealed, BeforeFieldInit
+    Void .ctor(): PrivateScope, Public, HideBySig, SpecialName, RTSpecialName
+  Properties:
+    Int32 Count 'get ' : 
+  Methods:
+    get_Count(): PrivateScope, Public, HideBySig, SpecialName
+    Clear(): PrivateScope, Public, HideBySig
+    InternalArray(): PrivateScope, Public, HideBySig
+    Peek(): PrivateScope, Public, HideBySig
+    Insert(Order): PrivateScope, Public, HideBySig
+    HeapifyUp(Int32): PrivateScope, Public, HideBySig
+    HeapifyDown(Int32): PrivateScope, Public, HideBySig
+    Rebuild(): PrivateScope, Public, HideBySig
+    ToList(): PrivateScope, Public, HideBySig
+    FindById(Int32): PrivateScope, Public, HideBySig
+Class BikeServiceHeapSort.Storage: AutoLayout, AnsiClass, Class, Public, Abstract, Sealed, BeforeFieldInit
+  Methods:
+    DataDir(): PrivateScope, Public, Static, HideBySig
+    UsersPath(): PrivateScope, Public, Static, HideBySig
+    OrdersPath(): PrivateScope, Public, Static, HideBySig
+    EnsureSeedData(): PrivateScope, Public, Static, HideBySig
+    LoadUsers(): PrivateScope, Public, Static, HideBySig
+    SaveUsers(List`1): PrivateScope, Public, Static, HideBySig
+    LoadOrdersHeap(): PrivateScope, Public, Static, HideBySig
+    SaveOrdersHeap(BinaryHeap): PrivateScope, Public, Static, HideBySig
+    NextOrderId(BinaryHeap): PrivateScope, Public, Static, HideBySig
+    PriceTable(): PrivateScope, Public, Static, HideBySig
+    CalcAutoPrice(DamageFlags): PrivateScope, Public, Static, HideBySig
+Struct BikeServiceHeapSort.Role: AutoLayout, AnsiClass, Class, Public, Sealed, BeforeFieldInit
+  :System.Enum
+  Fields:
+    Int32 value__ : Public, SpecialName, RTSpecialName
+    BikeServiceHeapSort.Role Client = 0 : Public, Static, Literal, HasDefault
+    BikeServiceHeapSort.Role Admin = 1 : Public, Static, Literal, HasDefault
+Struct BikeServiceHeapSort.OrderStatus: AutoLayout, AnsiClass, Class, Public, Sealed, BeforeFieldInit
+  :System.Enum
+  Fields:
+    Int32 value__ : Public, SpecialName, RTSpecialName
+    BikeServiceHeapSort.OrderStatus Accepted = 0 : Public, Static, Literal, HasDefault
+    BikeServiceHeapSort.OrderStatus InProgress = 1 : Public, Static, Literal, HasDefault
+    BikeServiceHeapSort.OrderStatus Ready = 2 : Public, Static, Literal, HasDefault
+    BikeServiceHeapSort.OrderStatus Returned = 3 : Public, Static, Literal, HasDefault
+Struct BikeServiceHeapSort.DamageFlags: AutoLayout, AnsiClass, Class, Public, Sealed, BeforeFieldInit
+  :System.Enum
+  Fields:
+    Int32 value__ : Public, SpecialName, RTSpecialName
+    BikeServiceHeapSort.DamageFlags None = 0 : Public, Static, Literal, HasDefault
+    BikeServiceHeapSort.DamageFlags FlatTire = 1 : Public, Static, Literal, HasDefault
+    BikeServiceHeapSort.DamageFlags BrakeAdjust = 2 : Public, Static, Literal, HasDefault
+    BikeServiceHeapSort.DamageFlags ChainReplace = 4 : Public, Static, Literal, HasDefault
+    BikeServiceHeapSort.DamageFlags GearTune = 8 : Public, Static, Literal, HasDefault
+    BikeServiceHeapSort.DamageFlags WheelTrue = 16 : Public, Static, Literal, HasDefault
+    BikeServiceHeapSort.DamageFlags FullService = 32 : Public, Static, Literal, HasDefault
+Class BikeServiceHeapSort.RegisterForm: AutoLayout, AnsiClass, Class, Public, BeforeFieldInit
+  :System.Windows.Forms.Form
+    Void .ctor(): PrivateScope, Public, HideBySig, SpecialName, RTSpecialName
+  Fields:
+    System.String CreatedUsername : Public
+Class BikeServiceHeapSort.AppState: AutoLayout, AnsiClass, Class, Public, Sealed, BeforeFieldInit
+    Void .ctor(): PrivateScope, Public, HideBySig, SpecialName, RTSpecialName
+  Fields:
+    BikeServiceHeapSort.User CurrentUser : Public, Static
+Class BikeServiceHeapSort.ClientForm: AutoLayout, AnsiClass, Class, Public, BeforeFieldInit
+  :System.Windows.Forms.Form
+    Void .ctor(): PrivateScope, Public, HideBySig, SpecialName, RTSpecialName
+Class BikeServiceHeapSort.AdminForm: AutoLayout, AnsiClass, Class, Public, BeforeFieldInit
+  :System.Windows.Forms.Form
+    Void .ctor(): PrivateScope, Public, HideBySig, SpecialName, RTSpecialName
+Class BikeServiceHeapSort.Theme: AutoLayout, AnsiClass, Class, Public, Abstract, Sealed, BeforeFieldInit
+  Methods:
+    Bg(): PrivateScope, Public, Static, HideBySig
+    BgBlue(): PrivateScope, Public, Static, HideBySig
+    BgGreen(): PrivateScope, Public, Static, HideBySig
+    BgPurple(): PrivateScope, Public, Static, HideBySig
+    BgOrange(): PrivateScope, Public, Static, HideBySig
+    Surface(): PrivateScope, Public, Static, HideBySig
+    Text(): PrivateScope, Public, Static, HideBySig
+    Muted(): PrivateScope, Public, Static, HideBySig
+    Border(): PrivateScope, Public, Static, HideBySig
+    Blue(): PrivateScope, Public, Static, HideBySig
+    Green(): PrivateScope, Public, Static, HideBySig
+    Orange(): PrivateScope, Public, Static, HideBySig
+    Red(): PrivateScope, Public, Static, HideBySig
+    Purple(): PrivateScope, Public, Static, HideBySig
+    Teal(): PrivateScope, Public, Static, HideBySig
+    ApplyForm(Form, Color): PrivateScope, Public, Static, HideBySig
+    StyleButtonCommon(Button): PrivateScope, Public, Static, HideBySig
+    StyleTitle(Label): PrivateScope, Public, Static, HideBySig
+    StyleHint(Label): PrivateScope, Public, Static, HideBySig
+    StylePrimary(Button, Color): PrivateScope, Public, Static, HideBySig
+    StyleSecondary(Button): PrivateScope, Public, Static, HideBySig
+    StyleDanger(Button): PrivateScope, Public, Static, HideBySig
+    StyleInput(Control): PrivateScope, Public, Static, HideBySig
+    StyleGrid(DataGridView, Color): PrivateScope, Public, Static, HideBySig
+Class BikeServiceHeapSort.NewOrderForm: AutoLayout, AnsiClass, Class, Public, BeforeFieldInit
+  :System.Windows.Forms.Form
+    Void .ctor(): PrivateScope, Public, HideBySig, SpecialName, RTSpecialName
+Class BikeServiceHeapSort.SortCompareForm: AutoLayout, AnsiClass, Class, Public, BeforeFieldInit
+  :System.Windows.Forms.Form
+    Void .ctor(BikeServiceHeapSort.Order): PrivateScope, Public, HideBySig, SpecialName, RTSpecialName
+    Void .ctor(): PrivateScope, Public, HideBySig, SpecialName, RTSpecialName
+Class BikeServiceHeapSort.UsersForm: AutoLayout, AnsiClass, Class, Public, BeforeFieldInit
+  :System.Windows.Forms.Form
+    Void .ctor(): PrivateScope, Public, HideBySig, SpecialName, RTSpecialName
+Class BikeServiceHeapSort.Sorting: AutoLayout, AnsiClass, Class, Public, Abstract, Sealed, BeforeFieldInit
+  Methods:
+    HeapSort(Int32[]): PrivateScope, Public, Static, HideBySig
+    QuickSort(Int32[]): PrivateScope, Public, Static, HideBySig
+    MergeSort(Int32[]): PrivateScope, Public, Static, HideBySig
+    InsertionSort(Int32[]): PrivateScope, Public, Static, HideBySig
+    BubbleSort(Int32[]): PrivateScope, Public, Static, HideBySig
+    HeapSortOrders(Order[], OrderSortKey): PrivateScope, Public, Static, HideBySig
+    QuickSortOrders(Order[], OrderSortKey): PrivateScope, Public, Static, HideBySig
+    MergeSortOrders(Order[], OrderSortKey): PrivateScope, Public, Static, HideBySig
+    InsertionSortOrders(Order[], OrderSortKey): PrivateScope, Public, Static, HideBySig
+    BubbleSortOrders(Order[], OrderSortKey): PrivateScope, Public, Static, HideBySig
+    Measure(Action, Int32): PrivateScope, Public, Static, HideBySig
+Struct BikeServiceHeapSort.OrderSortKey: AutoLayout, AnsiClass, Class, Public, Sealed, BeforeFieldInit
+  :System.Enum
+  Fields:
+    Int32 value__ : Public, SpecialName, RTSpecialName
+    BikeServiceHeapSort.OrderSortKey DueDate = 0 : Public, Static, Literal, HasDefault
+    BikeServiceHeapSort.OrderSortKey FinalPrice = 1 : Public, Static, Literal, HasDefault
+    BikeServiceHeapSort.OrderSortKey Id = 2 : Public, Static, Literal, HasDefault

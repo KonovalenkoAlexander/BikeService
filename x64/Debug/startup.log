@@ -1,0 +1,6 @@
+2026-02-13 04:48:16.326  ENTER main()
+2026-02-13 04:48:16.329  EnableVisualStyles()
+2026-02-13 04:48:16.330  SetCompatibleTextRenderingDefault(false)
+2026-02-13 04:48:16.330  EnsureSeedData()
+2026-02-13 04:48:16.339  Run(LoginForm)
+2026-02-13 04:48:19.575  EXIT Application::Run (normal)

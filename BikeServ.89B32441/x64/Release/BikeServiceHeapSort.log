@@ -1,0 +1,5 @@
+﻿  AdminForm.cpp
+  SortCompareForm.cpp
+  Generating Code...
+  LINK : /LTCG specified but no code generation required; remove /LTCG from the link command line to improve linker performance
+  BikeServiceHeapSort.vcxproj -> C:\Users\JustK11\Documents\BikeService\x64\Release\BikeServiceHeapSort.exe

@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{89B32441-ED4C-40DB-A686-4F16021721D4}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <RootNamespace>BikeServiceHeapSort</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <CLRSupport>true</CLRSupport>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <CLRSupport>true</CLRSupport>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings" />
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>Disabled</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <ExceptionHandling>Async</ExceptionHandling>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <EntryPointSymbol>mainCRTStartup</EntryPointSymbol>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <ExceptionHandling>Async</ExceptionHandling>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <!-- Для C++/CLI WinForms точка входу – звичайний int main(), тому потрібен mainCRTStartup.
+           Інакше лінкер буде очікувати WinMain і з'явиться LNK2001 unresolved external symbol WinMain. -->
+      <EntryPointSymbol>mainCRTStartup</EntryPointSymbol>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+    </Link>
+    <!-- Автоматичне формування папки дистрибутива після збірки (exe + потрібні DLL).
+         Статичний рантайм (/MT) несумісний з /clr, тому використовуємо app-local CRT (копіюємо DLL поруч з exe). -->
+    <PostBuildEvent>
+      <Command>setlocal
+set "DIST=$(SolutionDir)dist\$(Platform)\$(Configuration)\BikeService"
+if not exist "%DIST%" mkdir "%DIST%"
+
+copy /Y "$(TargetPath)" "%DIST%\" &gt;nul
+copy /Y "$(TargetDir)*.dll" "%DIST%\" &gt;nul 2&gt;nul
+
+rem MSVC CRT (app-local) для Release x64: копіюємо Microsoft.VC*.CRT поруч з exe
+for /d %%D in ("$(VCToolsRedistDir)$(Platform)\Microsoft.VC*.CRT") do xcopy /Y /I /E "%%~fD\*" "%DIST%\" &gt;nul
+
+endlocal
+exit /b 0</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="Program.cpp" />
+    <ClCompile Include="LoginForm.cpp" />
+    <ClCompile Include="ClientForm.cpp" />
+    <ClCompile Include="AdminForm.cpp" />
+    <ClCompile Include="NewOrderForm.cpp" />
+    <ClCompile Include="SortCompareForm.cpp" />
+    <ClCompile Include="Storage.cpp" />
+    <ClCompile Include="UsersForm.cpp" />
+    <ClCompile Include="RegisterForm.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="LoginForm.h" />
+    <ClInclude Include="ClientForm.h" />
+    <ClInclude Include="AdminForm.h" />
+    <ClInclude Include="NewOrderForm.h" />
+    <ClInclude Include="SortCompareForm.h" />
+    <ClInclude Include="Models.h" />
+    <ClInclude Include="BinaryHeap.h" />
+    <ClInclude Include="Storage.h" />
+    <ClInclude Include="Sorting.h" />
+    <ClInclude Include="AppState.h" />
+    <ClInclude Include="UsersForm.h" />
+    <ClInclude Include="RegisterForm.h" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets" />
+</Project>

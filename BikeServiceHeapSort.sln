@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 18
+VisualStudioVersion = 18.2.11415.280 d18.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "BikeServiceHeapSort", "BikeServiceHeapSort.vcxproj", "{89B32441-ED4C-40DB-A686-4F16021721D4}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|x64 = Debug|x64
+		Release|x64 = Release|x64
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{89B32441-ED4C-40DB-A686-4F16021721D4}.Debug|x64.ActiveCfg = Debug|x64
+		{89B32441-ED4C-40DB-A686-4F16021721D4}.Debug|x64.Build.0 = Debug|x64
+		{89B32441-ED4C-40DB-A686-4F16021721D4}.Release|x64.ActiveCfg = Release|x64
+		{89B32441-ED4C-40DB-A686-4F16021721D4}.Release|x64.Build.0 = Release|x64
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {7A2C1B6F-7BB7-4AB9-AA62-05144732898C}
+	EndGlobalSection
+EndGlobal
